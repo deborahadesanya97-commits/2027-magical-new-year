@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Beautiful New Chapter | Deborah Adesanya</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+:root {
+  --green: #063b2e;
+  --gold: #e8c77a;
+  --ivory: #fff2d8;
+  --night: #030c1d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #102640, var(--night) 75%);
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.scene {
+  display: none;
+  min-height: 100vh;
+  padding: 25px 14px 45px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene.active { display: flex; }
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  color: var(--gold);
+  font-weight: normal;
+  margin: 12px 0;
+  text-shadow: 0 0 18px #c79b5780;
+}
+
+.subtitle {
+  font-size: 1.35rem;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.cover {
+  display: block;
+  width: min(85vw, 390px);
+  max-height: 64vh;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 10px 24px #0009);
+  animation: appear 1.4s ease;
+}
+
+.gold-button {
+  margin: 18px 6px 0;
+  padding: 13px 25px;
+  border: 1px solid #fff0bd;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #fff1bb, #c89a42);
+  color: #183a2e;
+  font-size: 1.25rem;
+  font-weight: bold;
+  box-shadow: 0 0 22px #e6b95545;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  padding: 9px 18px;
+  margin: 12px 5px;
+  font-size: 1.1rem;
+}
+
+.book-area {
+  width: min(98vw, 920px);
+  position: relative;
+}
+
+.book-area img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.book-writing {
+  position: absolute;
+  left: 6%;
+  top: 13%;
+  width: 41%;
+  height: 70%;
+  color: #153e31;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 1%;
+  text-align: center;
+}
+
+.book-writing h2 {
+  font-family: 'Great Vibes', cursive;
+  font-weight: normal;
+  font-size: clamp(1.2rem, 4vw, 2.5rem);
+  margin: 0 0 8px;
+}
+
+.book-writing p {
+  font-size: clamp(0.8rem, 2.5vw, 1.55rem);
+  line-height: 1.35;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.quill {
+  position: absolute;
+  width: 13%;
+  font-size: clamp(25px, 6vw, 60px);
+  top: 55%;
+  left: 39%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px #ffd877);
+  animation: quillMove 2.4s ease-in-out infinite alternate;
+  transition: opacity .5s;
+}
+
+.page-controls {
+  margin-top: 14px;
+}
+
+.page-number {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+#countdownNumber {
+  font-size: clamp(7rem, 30vw, 13rem);
+  font-weight: bold;
+  color: var(--gold);
+  text-shadow: 0 0 25px gold;
+}
+
+.clock {
+  width: 230px;
+  height: 230px;
+  border: 9px double var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 45px #f7c75b60;
+  margin: 25px;
+  background: radial-gradient(circle, #244638, #071524);
+}
+
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  display: none;
+}
+
+#finalScene {
+  background: radial-gradient(circle, #184735, #061323 75%);
+}
+
+#finalScene h1 {
+  font-size: clamp(3rem, 12vw, 6rem);
+}
+
+.final-message {
+  max-width: 540px;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes quillMove {
+  from { transform: translate(-10px, -8px) rotate(-18deg); }
+  to { transform: translate(25px, 10px) rotate(4deg); }
+}
+
+@media (max-width: 600px) {
+  .book-writing {
+    top: 10%;
+    height: 76%;
+    left: 6%;
+    width: 41%;
+  }
+
+  .book-writing h2 {
+    font-size: clamp(.9rem, 3.5vw, 1.5rem);
+  }
+
+  .book-writing p {
+    font-size: clamp(.65rem, 2.35vw, 1rem);
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- 2026 COVER -->
+<section id="cover2026" class="scene active">
+  <h1>A Special Message for You</h1>
+  <p class="subtitle" id="welcomeName"></p>
+
+  <img class="cover" src="book2026.png"
+       alt="Emerald-green 2026 storybook">
+
+  <p class="subtitle">
+    Before this chapter closes, there's something
+    I want to tell you...
+  </p>
+
+  <button class="gold-button" onclick="openBook(2026)">
+    ✨ Open My Letter
+  </button>
+</section>
+
+<!-- BOOK INTERIOR -->
+<section id="readingScene" class="scene">
+  <h1 id="bookHeading"></h1>
+
+  <div class="book-area">
+    <img src="openbook.png"
+         alt="An open enchanted storybook">
+
+    <div class="book-writing" aria-live="polite">
+      <h2 id="pageTitle"></h2>
+      <p id="pageText"></p>
+    </div>
+
+    <div id="quill" class="quill" aria-hidden="true">🪶</div>
+  </div>
+
+  <div class="page-number" id="pageNumber"></div>
+
+  <div class="page-controls">
+    <button class="secondary-button" onclick="previousPage()">
+      ← Previous
+    </button>
+
+    <button class="gold-button" id="nextButton"
+            onclick="nextPage()">
+      Next Page →
+    </button>
+  </div>
+
+  <button class="secondary-button" id="skipWriting"
+          onclick="finishWriting()">
+    Show Full Page
+  </button>
+
+  <button class="secondary-button" id="audioButton"
+          onclick="toggleAudio()">
+    🔊 Sound On
+  </button>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdownScene" class="scene">
+  <h1>One Chapter Ends...</h1>
+  <p class="subtitle">
+    And a beautiful new chapter begins.
+  </p>
+
+  <div class="clock">
+    <div id="countdownNumber">5</div>
+  </div>
+
+  <button class="secondary-button" onclick="skipCountdown()">
+    Skip Countdown
+  </button>
+</section>
+
+<!-- 2027 COVER -->
+<section id="cover2027" class="scene">
+  <h1>Welcome to 2027!</h1>
+
+  <img class="cover" src="book2027.png"
+       alt="Champagne-gold 2027 storybook">
+
+  <p class="subtitle">
+    A new year. A fresh beginning.
+    A beautiful chapter of grace.
+  </p>
+
+  <button class="gold-button" onclick="openBook(2027)">
+    ✨ Open Your Blessings
+  </button>
+</section>
+
+<!-- FINALE -->
+<section id="finalScene" class="scene">
+  <h1>Happy New Year 2027!</h1>
+
+  <p class="final-message" id="finalName"></p>
+
+  <p class="final-message">
+    May your new chapter overflow with God's goodness,
+    divine protection, answered prayers,
+    and unforgettable testimonies.
+  </p>
+
+  <h1>With Love & Prayers</h1>
+  <p class="final-message">Deborah Adesanya ❤️</p>
+
+  <button class="gold-button" onclick="restart()">
+    ✨ Experience Again
+  </button>
+</section>
+
+<!-- THREE COMBINED AUDIO FILES -->
+<audio id="voice2026" src="music2026.m4a" preload="none"></audio>
+<audio id="voice2027" src="music2027.m4a" preload="none"></audio>
+<audio id="cinematic" src="Cinematic.m4a" preload="none"></audio>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const recipient = (params.get("name") || "Dear Friend")
+  .slice(0, 60)
+  .replace(/[<>]/g, "");
+
+document.getElementById("welcomeName").textContent =
+  recipient === "Dear Friend"
+    ? "This beautiful message is specially for you."
+    : `${recipient}, this beautiful message is specially for you.`;
+
+document.getElementById("finalName").textContent =
+  recipient === "Dear Friend"
+    ? "May this year be beautiful for you and your loved ones."
+    : `Dear ${recipient}, may this year be beautiful for you and your loved ones.`;
+
+const pages2026 = [
+  {
+    title: "Before We Turn the Final Page",
+    text: `Dear ${recipient},
+
+Before this chapter closes, there's something I want to tell you...
+
+A little message from my heart to yours. ❤️`
+  },
+  {
+    title: "A Heart Full of Gratitude",
+    text: `As the curtains gradually fall on 2026, I want to pause for a moment and say something simple, yet deeply heartfelt:
+
+THANK YOU! ❤️
+
+Thank you for being part of my journey this year.`
+  },
+  {
+    title: "Thank You",
+    text: `Whether through a kind word, a thoughtful gesture, a prayer, a shared smile, or simply the gift of your presence, I am grateful that our paths crossed.`
+  },
+  {
+    title: "The Beauty of the Journey",
+    text: `2026 came with its own stories, lessons, victories, and challenges.
+
+Through it all, God has been faithful, and there is so much to be thankful for.`
+  },
+  {
+    title: "Through Every Season",
+    text: `Some moments brought laughter, others taught us patience, and some reminded us of the beauty of simply being alive.
+
+Through every season, God's grace remained sufficient.`
+  },
+  {
+    title: "A Special Thank You",
+    text: `As we close this chapter, I pray that every good seed you planted this year will blossom into something beautiful.
+
+May every act of kindness return to you in unexpected ways.`
+  },
+  {
+    title: "You Are Appreciated",
+    text: `May the blessings of this year become the foundation for even greater testimonies.
+
+Thank you for being part of my 2026 story.
+
+You are appreciated, more than these words can express.
+
+With a grateful heart,
+Deborah Adesanya ❤️`
+  },
+  {
+    title: "The Closing Chapter",
+    text: `Every beautiful chapter deserves a beautiful ending...
+
+But the best stories are still being written.
+
+And as the final moments of 2026 slip away, I have one more wish for you...
+
+Shall we turn the page together? ✨`
+  }
+];
+
+const pages2027 = [
+  {
+    title: "Your Beautiful New Chapter",
+    text: `Welcome to 2027! 🎆❤️
+
+A new year.
+A fresh beginning.
+Another beautiful opportunity to experience God's goodness.
+
+As we step into this beautiful new year, my prayer for you is that 2027 will be a year of extraordinary grace, divine favour, and beautiful testimonies.`
+  },
+  {
+    title: "A Prayer for Your Journey",
+    text: `May God go ahead of you and make every crooked path straight.
+
+May He bless the work of your hands, grant you peace that surpasses understanding, and surround you and your loved ones with His unfailing love.`
+  },
+  {
+    title: "Divine Guidance",
+    text: `May His presence guide your decisions, His wisdom illuminate your path, and His grace sustain you through every season.`
+  },
+  {
+    title: "Divine Preservation",
+    text: `In the mighty name of Jesus, I remove your name and the names of your loved ones from every list of negativity, sorrow, tragedy, calamity, and misfortune in 2027.`
+  },
+  {
+    title: "Divine Protection",
+    text: `May you and your household be preserved, protected, and covered by God's unfailing grace throughout the year.
+
+May no evil come near your dwelling, and may you continually find refuge beneath the shadow of the Almighty.`
+  },
+  {
+    title: "Goodness on Every Side",
+    text: `The Lord will be good to you on every side. ❤️
+
+May His goodness find expression in your health, family, finances, career, relationships, and everything that concerns you.`
+  },
+  {
+    title: "Beautiful Answers",
+    text: `May doors of opportunity open for you.
+
+May your silent prayers receive beautiful answers.
+
+May you experience blessings that leave you in awe of God's goodness.`
+  },
+  {
+    title: "Beautiful Testimonies",
+    text: `May the dreams you have carried in your heart begin to find expression.
+
+May your efforts yield beautiful results, your labour be fruitful, and your expectations not be cut short.`
+  },
+  {
+    title: "Joy and Peace",
+    text: `May laughter fill your home, peace dwell in your heart, and joy accompany you throughout the year.
+
+Above all, may this new chapter bring you closer to the fulfilment of God's beautiful plans for your life.`
+  },
+  {
+    title: "My Wish for You",
+    text: `HAPPY NEW YEAR 2027! 🎆✨
+
+May the pages of your 2027 be filled with answered prayers, unexpected blessings, beautiful beginnings, and testimonies beyond your imagination.`
+  },
+  {
+    title: "A Year of Grace",
+    text: `May this be your year of joyful beginnings, divine preservation, extraordinary favour, and unforgettable testimonies.
+
+And when you look back at the end of 2027, may your heart overflow with gratitude for all that God has done.
+
+With love, prayers, and heartfelt appreciation,
+Deborah Adesanya ❤️`
+  }
+];
+
+let currentYear = 2026;
+let pageIndex = 0;
+let writingTimer = null;
+let fullText = "";
+let writingPosition = 0;
+let countdownTimer = null;
+let audioEnabled = true;
+
+const audioIds = [
+  "voice2026", "voice2027", "cinematic"
+];
+
+function stopAudio() {
+  audioIds.forEach(id => {
+    const a = document.getElementById(id);
+    a.pause();
+    a.currentTime = 0;
+  });
+}
+
+function playAudio(id, volume = 1) {
+  if (!audioEnabled) return;
+  const a = document.getElementById(id);
+  a.volume = volume;
+  a.play().catch(() => {});
+}
+
+function toggleAudio() {
+  audioEnabled = !audioEnabled;
+
+  document.getElementById("audioButton").textContent =
+    audioEnabled ? "🔊 Sound On" : "🔇 Sound Off";
+
+  if (!audioEnabled) {
+    stopAudio();
+  } else {
+    startBookAudio();
+  }
+}
+
+function startBookAudio() {
+  stopAudio();
+
+  if (currentYear === 2026) {
+    playAudio("voice2026", 1);
+  } else {
+    playAudio("voice2027", 1);
+  }
+}
+
+function showScene(id) {
+  document.querySelectorAll(".scene").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function openBook(year) {
+  currentYear = year;
+  pageIndex = 0;
+
+  document.getElementById("bookHeading").textContent =
+    year === 2026
+      ? "2026: A Chapter Worth Remembering"
+      : "2027: A New Chapter of Grace";
+
+  showScene("readingScene");
+  renderPage();
+  startBookAudio();
+}
+
+function getPages() {
+  return currentYear === 2026 ? pages2026 : pages2027;
+}
+
+function renderPage() {
+  clearInterval(writingTimer);
+
+  const pages = getPages();
+  const page = pages[pageIndex];
+
+  document.getElementById("pageTitle").textContent = page.title;
+  document.getElementById("pageText").textContent = "";
+
+  document.getElementById("pageNumber").textContent =
+    `Page ${pageIndex + 1} of ${pages.length}`;
+
+  document.getElementById("nextButton").textContent =
+    pageIndex === pages.length - 1
+      ? (currentYear === 2026
+          ? "✨ Welcome 2027"
+          : "✨ Final Blessing")
+      : "Next Page →";
+
+  fullText = page.text;
+  writingPosition = 0;
+
+  const quill = document.getElementById("quill");
+  quill.style.opacity = "1";
+
+  const speed = Math.max(12, Math.floor(5500 / fullText.length));
+
+  writingTimer = setInterval(() => {
+    writingPosition = Math.min(
+      writingPosition + 2,
+      fullText.length
+    );
+
+    document.getElementById("pageText").textContent =
+      fullText.slice(0, writingPosition);
+
+    if (writingPosition >= fullText.length) {
+      clearInterval(writingTimer);
+      quill.style.opacity = "0";
+    }
+  }, speed);
+}
+
+function finishWriting() {
+  clearInterval(writingTimer);
+  document.getElementById("pageText").textContent = fullText;
+  document.getElementById("quill").style.opacity = "0";
+}
+
+function nextPage() {
+  const pages = getPages();
+
+  if (pageIndex < pages.length - 1) {
+    pageIndex++;
+    renderPage();
+    return;
+  }
+
+  stopAudio();
+
+  if (currentYear === 2026) {
+    startCountdown();
+  } else {
+    showScene("finalScene");
+    launchFireworks();
+  }
+}
+
+function previousPage() {
+  if (pageIndex > 0) {
+    pageIndex--;
+    renderPage();
+  }
+}
+
+function startCountdown() {
+  showScene("countdownScene");
+  playAudio("cinematic", .75);
+
+  let number = 5;
+  document.getElementById("countdownNumber").textContent = number;
+
+  clearInterval(countdownTimer);
+
+  countdownTimer = setInterval(() => {
+    number--;
+
+    if (number > 0) {
+      document.getElementById("countdownNumber").textContent =
+        number;
+    } else {
+      clearInterval(countdownTimer);
+      skipCountdown();
+    }
+  }, 1000);
+}
+
+function skipCountdown() {
+  clearInterval(countdownTimer);
+  stopAudio();
+  showScene("cover2027");
+  launchFireworks();
+}
+
+function restart() {
+  clearInterval(countdownTimer);
+  clearInterval(writingTimer);
+  stopAudio();
+  showScene("cover2026");
+}
+
+const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+let fireworksRunning = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+function createBurst(x, y) {
+  for (let i = 0; i < 75; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 5 + 1;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 70,
+      color: ["#ffd76b", "#fff0b2", "#f7b84b", "#ffffff"][
+        Math.floor(Math.random() * 4)
+      ]
+    });
+  }
+}
+
+function launchFireworks() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  resizeCanvas();
+  canvas.style.display = "block";
+  particles = [];
+
+  for (let i = 0; i < 5; i++) {
+    createBurst(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * .65
+    );
+  }
+
+  if (!fireworksRunning) {
+    fireworksRunning = true;
+    animateFireworks();
+  }
+
+  setTimeout(() => {
+    canvas.style.display = "none";
+    particles = [];
+  }, 4500);
+}
+
+function animateFireworks() {
+  if (canvas.style.display === "none") {
+    fireworksRunning = false;
+    return;
+  }
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .035;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 70);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+  particles = particles.filter(p => p.life > 0);
+
+  requestAnimationFrame(animateFireworks);
+}
+</script>
+
+</body>
+</html>
